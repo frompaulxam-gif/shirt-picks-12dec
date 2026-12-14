@@ -24,6 +24,10 @@ async function remote(){
 }
 function merge(remote){
  for(let [id,v] of Object.entries(remote)){
+  if(id.startsWith('@pose:')&&allowed.has(id.slice(6))&&Array.isArray(v)&&allowed.has(v[0])&&Number.isSafeInteger(v[1])){
+    if(!records[id]||v[1]>records[id][1])records[id]=v;
+    continue
+  }
   if(!allowed.has(id)||!Array.isArray(v)||!Object.hasOwn(labels,v[0])||!Number.isSafeInteger(v[1]))throw Error('Invalid record');
   if(!records[id]||v[1]>records[id][1]){records[id]=v;delete pending[id]}
  }
@@ -225,6 +229,7 @@ async function start(){
   data=JSON.parse(dec.decode(await asset('review.bin')));
   for(let s of [...data.grades.shirts,...data.raw.shirts])for(let row of s.items)allowed.add(row.id);
   omitted=new Set(JSON.parse(dec.decode(await unseal(bytes('j+ePSMjISrtErXaCWoXQe/D2d3GAl6njmrDuskuu9kgl7Eiblhc5AfKus9LnKMGwIQzpiziJJ0qsQ4rv39qxPMFSVA3N2Jm2jTfUMgx/+oJWOsrjoy+emfpuyB0wyh5bROtOUBXTlFX9jexgYwvMLx8DYa3TjuC23Pnrk5mokfOpbbHriKM4Zv7uy32dwz3bbzuviBTTf7zbRJByHDE7uR4J0UtQcfMx2/HW3TjCB6HuTeyZFvWCknwszLRwxq/+XGApDMvodoqO7mJ1XMWnGbcLo6cH4WqE5QgUXqot61+qtlBD0KZhf/w/bowQEEXMkDuOWB+Hzj6lDAa8Fv7vzzqJnCOhR0R/umo4YCShoISyR9mOkZuKCfE6npb/OuMc/qBSAa2Ad7Rxpzd/7UipCesM8Jrw/FzPNjVln+UvpgRgFBkLQ1U6vkhLY6oyspXSDlizla2MwNbCUH+JB67xn1IK6gM/vHvI0/2/bIoDUcuhvUv/f+LakOSFDxtnaEAG/b7AalG4r9QtivENiS3K5tVg5ClgNGygy37/N4oU1WkybyBqlClJvxBfVbaA/zZIN5u5exWcxGb96n4MK+4OUadDEvk9w/q9IMciB5B7sQDyVW5mupQoH6z7bLyYd2Zhl8/+bRvAeRiU4xCXoizW13P1dm2srxlgJcVAZAEZenYhQ1FV+29uopeIKEGIi9fNkja+A6v87xqT6qbME32MbV/P+IZgD565Mney2ymnn3Y6I5xDijgsynP2c7bVJDHT9ZVWYb3djFyBKPJmAmRgkY4jX5QUjXPh840bBxEvN6A9MTmJg+7xJjFefqwUz0WOshqEzp1dtECOZOrgB0Z+oh5QbRQGcC6rUPl0uqy4qjTiSJInDCxNwLFK1NGJmEw1sQH8Mw7eMOk8JfOOQajjrJ+wdSuz+7QdqY0rr9xyRrC6/8PduDs6sMtenTsf1TBf13vbqPcl4NdSjgmT6VmnLOF36aTXCvPUsq8jAkS9KBTHvf1c6uU1yGkGKAErseCnYfyrHqAB93RSmzNMq8PVUL/SD0+Dd4ERQdcIS+yAqVr6NDF62hB+8Mu2xeX0B2oilcUIHNMcgbTES5H4VyNgedOHEftQ1zcaNho6oU2YpUTa8fycbZrHqht0BZHVjf4EDhdAHN7JTtubre5grDL1OvPus0Hjabyn8E2IyLgwStUfoLhr5et5eKDawwNUG25IGadPLsvN9jK4qxwudqFsyyg7DvHw1gMiu6yrvbthXap+cHQwTolL+mu0ejok8GxVU29SIL+ZgaYGjumJknIWYPBLgI8QZitDbzdIA6tBvDPgfEv0A3/Rq3czZqnjfPYahjE75tGG5ncLH0Mp+TnjDGk2vX3ubgD1ba0ciBq4rXbDU5E2lm4DlavYDXFKJXri4eZiaGNEcmfw/UcSQosSO5EHG3pgj/v160/4sa89uFgm17v4JZESkd6pgsp+TJ4LWd5/jWHOZYY7aqqHzFg7aBQjargCJ3p0Qty8PrvqkO0+XR2/q0KZcoWAyyHUV1kUWG1NcAyyXz7pqyeawCXublBhS8ZnjqE+vkOfNi/MNPh/NeCO7YfLLsNnp/EoBfR0bnZAwgHj3yDZcFgs8afNuzPogYkAnSpdxix2bScRoZSvFL0lConVHTw49IwG7IBQSUfS3vHiDWlwP+jqYnyK+jZMgnjSmVoMD1ugZ/bHgX0MgUQxwUIt/g=='),'omit-v1'))));
+  $('products').onclick=()=>location.assign('products.html#p'+match[2]);
   merge(data.initial);
   try{let local=JSON.parse(dec.decode(await unseal(bytes(localStorage.getItem(base+'cache')),'cache')));merge(local.records);pending=local.pending}catch{}
   let r=remote().then(result=>{merge(result);online=true;refresh()}).catch(()=>{online=false;refresh()});

@@ -113,9 +113,9 @@ h3{margin:18px 0 10px}h4{font-size:14px;font-weight:600;margin:16px 0 7px;color:
 #app[data-mode=c] footer{flex-wrap:wrap}
 #app[data-mode=c] footer>div{flex:1}
 @media(max-width:500px){#app[data-mode=c] footer .btn{font-size:12px;padding:0 8px}#app[data-mode=c] footer h2{font-size:14px}#app[data-mode=c] #tag{margin-right:3px}}
-</style></head><body>
+#products{white-space:nowrap;color:#f7d665}@media(max-width:450px){.modes button{font-size:12px;min-height:36px;white-space:nowrap}}@media(max-width:355px){.modes button{font-size:11px}}</style></head><body>
 <div id="lock">Opening private review…</div><div id="app" hidden>
-<header><nav class="modes" aria-label="Review mode"><button data-view="g">Graded</button><button data-view="r">Originals</button><button data-view="c">Compare</button></nav><div class="top"><div class="shirts"><label class="label" for="shirt">Studio review</label><select id="shirt" aria-label="Choose set"></select></div>
+<header><nav class="modes" aria-label="Review mode"><button data-view="g">Graded</button><button data-view="r">Originals</button><button data-view="c">Compare</button><button id="products">Poses / 360°</button></nav><div class="top"><div class="shirts"><label class="label" for="shirt">Studio review</label><select id="shirt" aria-label="Choose set"></select></div>
 <button class="btn" id="picks">Your picks <span id="tally"></span></button></div>
 <nav id="chips" aria-label="Angles"></nav><div id="comparison" hidden><select id="ref" aria-label="Compare to"><option>Original</option><option>Reference 1</option><option>Reference 2</option></select><b>Studio grade</b></div></header>
 <main>
@@ -132,5 +132,5 @@ h3{margin:18px 0 10px}h4{font-size:14px;font-weight:600;margin:16px 0 7px;color:
 <dialog id="sheet"><div class="row"><div><h2>Your picks</h2><div id="summary"></div><div id="status"></div></div><button class="btn solid" id="close">Done</button></div>
 <div id="batch"></div><div id="gallery"></div></dialog>
 <dialog id="zoom"><div id="pan"><img id="detail" alt="Full resolution"></div><div class="zoomBar"><button class="btn" id="less" aria-label="Zoom out">−</button><button class="btn" id="more" aria-label="Zoom in">+</button><button class="btn" id="ratio">Fit</button><button class="btn solid" id="fit">Done</button></div></dialog>
-<script src="app.js?v=b8c3041803"></script>
+<script src="app.js?v=459a6c55e8"></script>
 </body></html>
